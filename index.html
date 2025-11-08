@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="left">
+            <button id="btn-today" class="btn">today</button>
+        </div>
+        <h1 id="title" class="title">Month YYYY</h1>
+        <div class="right">
+            <div class="nav">
+                <button id="btn-prev" class="icon-btn" aria-label="Previous">&#x2039;</button>
+                <button id="btn-next" class="icon-btn" aria-label="Next">&#x203A;</button>
+            </div>
+            <div class="view-toggle">
+                <button id="view-month" class="btn active">Month</button>
+                <button id="view-week" class="btn">Week</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="calendar" class="calendar"></section>
+    </main>
+
+    <!-- Add/Edit Event Modal -->
+    <dialog id="event-dialog">
+        <form method="dialog" id="event-form" class="event-form">
+            <h3 id="dialog-title">Add Event</h3>
+            <div class="row">
+                <label>Date</label>
+                <input id="event-date" type="date" readonly required>
+            </div>
+            <div class="row">
+                <label>Event name</label>
+                <input id="event-name" type="text" placeholder="Required" required>
+            </div>
+            <div class="row">
+                <label>Details</label>
+                <input id="event-details" type="text" placeholder="Optional">
+            </div>
+            <div class="row">
+                <label>Color</label>
+                <div class="color-picker">
+                    <input id="event-color" type="color" value="#ccd5ae" style="display:none">
+                    <div class="color-options">
+                        <button type="button" class="color-option" data-color="#606c38" style="background:#606c38" title="Dark Moss Green"></button>
+                        <button type="button" class="color-option" data-color="#283618" style="background:#283618" title="Pakistan Green"></button>
+                        <button type="button" class="color-option" data-color="#2d5016" style="background:#2d5016" title="Dark Forest Green"></button>
+                        <button type="button" class="color-option" data-color="#dda15e" style="background:#dda15e" title="Earth Yellow"></button>
+                        <button type="button" class="color-option" data-color="#bc6c25" style="background:#bc6c25" title="Tiger's Eye"></button>
+                    </div>
+                </div>
+            </div>
+            <menu class="actions">
+                <button id="cancel-event" type="button" value="cancel" class="btn btn-secondary" formnovalidate>Cancel</button>
+                <button id="save-event" type="submit" value="save" class="btn">Save</button>
+            </menu>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+    <noscript>This app requires JavaScript.</noscript>
+</body>
+</html>
+
+
